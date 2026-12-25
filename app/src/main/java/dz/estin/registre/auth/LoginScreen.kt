@@ -3,6 +3,7 @@ package dz.estin.registre.auth
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,6 +27,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -42,6 +44,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dz.estin.registre.R
 import dz.estin.registre.core.network.DemoRole
@@ -75,6 +78,7 @@ fun LoginScreen(
     onServer: (String) -> Boolean,
 ) {
     var editingServer by rememberSaveable { mutableStateOf(false) }
+    LightSystemIcons()
     Box(Modifier.fillMaxSize()) {
         Image(painterResource(R.drawable.campus), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0x9909182F), Color(0xE609182F)))))
@@ -110,6 +114,22 @@ fun LoginScreen(
     if (editingServer) ServerDialog(serverUrl, onServer) { editingServer = false }
 }
 
+/** This screen is dark in both themes: its status bar icons must be light, then return to the theme's. */
+@Composable
+private fun LightSystemIcons() {
+    val window = LocalActivity.current?.window ?: return
+    val dark = isSystemInDarkTheme()
+    DisposableEffect(window, dark) {
+        val bars = WindowCompat.getInsetsController(window, window.decorView)
+        bars.isAppearanceLightStatusBars = false
+        bars.isAppearanceLightNavigationBars = false
+        onDispose {
+            bars.isAppearanceLightStatusBars = !dark
+            bars.isAppearanceLightNavigationBars = !dark
+        }
+    }
+}
+
 @Composable
 private fun Slogan(modifier: Modifier) {
     val end = stringResource(R.string.slogan_end)
@@ -129,7 +149,7 @@ private fun SignInChoices(config: ServerConfig, busy: Boolean, onGoogle: () -> U
         Secondary(stringResource(R.string.google_hint, config.googleDomain))
     }
     if (config.demoRoles.isNotEmpty()) {
-        HorizontalDivider(Modifier.padding(vertical = 4.dp))
+        if (config.googleClientId != null) HorizontalDivider(Modifier.padding(vertical = 4.dp))
         Text(stringResource(R.string.demo_title), style = MaterialTheme.typography.titleMedium)
         Secondary(stringResource(R.string.demo_hint))
         config.demoRoles.forEach { DemoButton(it, !busy) { onDemo(it.role) } }
