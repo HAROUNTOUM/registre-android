@@ -57,7 +57,12 @@ import dz.estin.registre.student.StudentSummaryScreen
 import dz.estin.registre.teacher.TeacherSessionScreen
 import dz.estin.registre.teacher.TeacherSessionsScreen
 
-private class Tab(val route: String, @param:StringRes val label: Int, @param:DrawableRes val icon: Int)
+private class Tab(
+    val route: String,
+    @param:StringRes val label: Int,
+    @param:DrawableRes val icon: Int,
+    @param:StringRes val shortLabel: Int = label, // must fit the bar with large text
+)
 
 private val studentTabs = listOf(
     Tab("summary", R.string.attendance, R.drawable.ic_chart),
@@ -66,7 +71,7 @@ private val studentTabs = listOf(
 )
 private val teacherTabs = listOf(Tab("sessions", R.string.my_sessions, R.drawable.ic_calendar))
 private val adminTabs = listOf(
-    Tab("dashboard", R.string.dashboard, R.drawable.ic_chart),
+    Tab("dashboard", R.string.dashboard, R.drawable.ic_chart, R.string.home),
     Tab("sessions", R.string.sessions, R.drawable.ic_calendar),
     Tab("justifications", R.string.justifications, R.drawable.ic_file),
     Tab("more", R.string.more, R.drawable.ic_more),
@@ -142,7 +147,7 @@ private fun Tabs(tabs: List<Tab>, current: String, nav: NavHostController) {
         tabs.forEach { tab ->
             NavigationBarItem(
                 selected = tab.route == current, onClick = { nav.openTab(tab.route) },
-                icon = { AppIcon(tab.icon) }, label = { Text(stringResource(tab.label), maxLines = 1) },
+                icon = { AppIcon(tab.icon) }, label = { Text(stringResource(tab.shortLabel), maxLines = 1) },
             )
         }
     }

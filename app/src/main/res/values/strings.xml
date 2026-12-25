@@ -92,6 +92,7 @@
 
     <string name="dashboard">Tableau de bord</string>
     <string name="more">Plus</string>
+    <string name="home">Accueil</string>
     <string name="overall_rate">Taux de présence global</string>
     <string name="sessions_done">%1$d séances réalisées sur %2$d prévues</string>
     <string name="to_review">Justificatifs à traiter</string>
