@@ -3,6 +3,10 @@
 Application Android de **Registre**, la gestion des absences par cartes RFID de l'ESTIN. Elle utilise l'API
 `/api/v1/` du projet [SCRUM](https://github.com/HAROUNTOUM/SCRUM) (contrat : `docs/charte-api.md`, choix : `docs/adr/ADR-007.md`).
 
+![Connexion, espace étudiant, espace enseignant et tableau de bord (données simulées)](docs/captures.jpg)
+
+**Installer :** télécharger l'APK depuis les [releases](https://github.com/HAROUNTOUM/registre-android/releases/latest) (Android 8 ou plus récent).
+
 | Rôle | Dans l'application |
 |---|---|
 | Étudiant | Assiduité par matière, absences, justificatifs avec photo ou PDF |
